@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const newsItems = [
   {
@@ -31,7 +32,7 @@ const CricketNews = () => {
       </div>
 
       {/* Featured News */}
-      <div className="mb-6 group cursor-pointer">
+      <Link to="/news/featured" className="block mb-6 group cursor-pointer">
         <div className="relative overflow-hidden rounded-sm shadow-sm">
           <img 
             src="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2026/03/untitled-design-2026-03-24t125354-1774337046.webp" 
@@ -45,12 +46,12 @@ const CricketNews = () => {
         <h3 className="mt-3 text-[17px] font-bold leading-[1.3] text-gray-900 group-hover:text-[#0e5088] transition-colors">
           RCB share major update on Yash Dayal's availability ahead of IPL 2026; Check details
         </h3>
-      </div>
+      </Link>
 
       {/* News List */}
       <div className="space-y-5">
         {newsItems.map((item) => (
-          <div key={item.id} className="flex gap-3 group cursor-pointer border-b border-gray-50 pb-4 last:border-0 last:pb-0">
+          <Link to={`/news/${item.id}`} key={item.id} className="flex gap-3 group cursor-pointer border-b border-gray-50 pb-4 last:border-0 last:pb-0">
             <div className="w-[110px] h-[62px] flex-shrink-0 relative overflow-hidden rounded-sm shadow-sm">
               <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
             </div>
@@ -59,7 +60,7 @@ const CricketNews = () => {
                 {item.title}
               </h4>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

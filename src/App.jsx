@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import CommunityPage from './pages/CommunityPage'
 import PostDetailPage from './pages/PostDetailPage'
+import NewsDetailPage from './pages/NewsDetailPage'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <main className="bg-white">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/news/:id" element={<NewsDetailPage />} />
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/community/post/:id" element={<PostDetailPage />} />
         </Routes>
